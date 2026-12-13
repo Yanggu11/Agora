@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="agora" content="AGORA_TOKEN"><title>Agora · 私聊工作台</title>
+<link rel="stylesheet" href="/app.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<aside id="nav">
+  <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#146953"/><path d="M10 30 20 10h3l10 20h-5l-7-14-7 14z" fill="#fff"/><circle cx="21" cy="27" r="3" fill="#b9f5ce"/></svg>Agora<button class="mobile icon" data-icon="x" id="closeNav" aria-label="关闭会话栏"></button></div>
+  <button id="new" data-icon="plus">新建对话</button>
+  <label class="search" data-icon="search"><input id="filter" maxlength="100" placeholder="搜索对话" aria-label="搜索对话"></label>
+  <h3>私聊</h3><div id="providers"></div>
+  <h3>最近对话</h3><div id="recent"></div>
+  <button class="line" id="theme" data-icon="moon">切换主题</button>
+</aside>
+<main>
+<header>
+  <button id="menu" class="mobile icon" data-icon="menu" aria-label="会话列表"></button>
+  <strong id="current">新建对话</strong><span class="pill" id="mode">连接中</span>
+  <button class="stop" id="stop" data-icon="stop" disabled>全部停止</button>
+  <button id="panel" class="icon" data-icon="panel" aria-label="运行状态" title="运行状态"></button>
+</header>
+<section id="chat" aria-label="聊天记录">
+ <div id="welcome">
+   <div id="hero"></div><h1>今天想讨论什么？</h1>
+   <p id="intro"></p>
+   <div id="ideas">
+    <button data-icon="book" data-text="请帮我精读这篇论文，按研究问题、方法、证据和局限梳理。论文内容如下：">精读论文</button>
+    <button data-icon="flask" data-text="请评估下面的实验设计，指出缺少的对照组和最值得优先做的验证：">评估实验</button>
+    <button data-icon="code" data-text="请审查以下代码，优先指出影响正确性的错误，并给出最小修改方案：">审查代码</button>
+   </div>
+ </div>
+ <div id="messages" hidden><div id="paging"><button id="prev">上一页</button><button id="latest">最新消息</button></div><div id="list"></div></div>
+</section>
+<footer>
+  <div id="notice" role="status"></div>
+  <form id="form">
+   <textarea rows="2" placeholder="输入问题，Shift + Enter 换行" aria-label="消息" id="input" maxlength="32000"></textarea>
+   <div class="row"><span id="writer"></span><span class="lite" data-icon="leaf">轻聊</span>
+   <button id="send" class="icon" data-icon="up" aria-label="发送" disabled></button></div>
+  </form>
+  <small id="foot">正在连接本机服务…</small>
+</footer>
+</main>
+<aside id="info">
+ <div class="heading">工作台状态<button class="icon" id="closeInfo" data-icon="x" aria-label="关闭状态栏"></button></div>
+ <h3>模型通道</h3><div id="channels"></div>
+ <section class="block"><h3>本机资源</h3>
+ <div class="metric">生成任务 <b id="busy">—</b></div>
+ <div class="metric">后端峰值内存 <b id="rss">—</b></div>
+ <div class="metric">本地数据 <b id="used">—</b></div>
+ <progress id="meter" max="500" value="0"></progress>
+ <small id="free"></small></section>
+ <section class="block"><h3>上下文</h3>
+ <div class="context" data-icon="lock">独立会话</div>
+ <p>仅保留当前对话的上下文。询问其他模型时，可先编辑要转发的内容。</p>
+ </section>
+ <div class="connection"><i id="dot"></i><span id="link">连接中</span><small>V1 预览版</small></div>
+</aside>
+<div id="shade" hidden></div>
+<dialog id="forward">
+ <div class="heading">询问其他模型<button class="icon" id="close" data-icon="x" aria-label="关闭"></button></div>
+ <p id="destination"></p>
+ <select id="template" aria-label="评审要求"><option>请独立审查以下回答，指出错误和缺少的证据。</option><option>请补充可复现的实验方案和对照组。</option><option>请提出不同观点，说明各自的适用条件。</option></select>
+ <textarea id="preview" rows="10" aria-label="转发内容"></textarea>
+ <small>只发送上方要求和可编辑文本。请先移除敏感信息。</small>
+ <button id="confirm" data-icon="forward">确认转发</button>
+</dialog>
+</body></html>
